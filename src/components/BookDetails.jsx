@@ -76,19 +76,19 @@ function BookDetails({selectedId,readingList, onCloseMovie, onAddReadingList}) {
 
 
   return (
-    <div className=" flex flex-col pt-4 bg-[#225065] items-center  relative" >
-      <button onClick={closeMovie} className="cursor-pointer p-3 text-3xl rounded-[30em] fixed left-[10em] top-[5em]  bg-amber-400">&larr;</button>
+    <div className=" flex flex-col pt-4 bg-[#225065] items-center p-2 md:p-0  relative" >
+      <button onClick={closeMovie} className="cursor-pointer p-3 text-3xl rounded-[30em] fixed left-5 md:left-[10em] top-[5em]  bg-amber-400">&larr;</button>
       <img className="w-[17rem] border-6 mb-5  border-yellow-300 rounded-2xl " src={imageLinks?.thumbnail} alt={`Poster of ${title}`} />
-      <p className=" text-[#ffb600] font-bold mb-[13px] text-[24px] italic ">{title}</p>
-      <p className="text-lg font-medium"> {authors} </p>
-      <p className="text-[17px] font-semibold">{publishedDate}</p>
+      <p className=" text-[#ffb600] font-bold mb-[13px] text-[19px] md:text-[24px] italic ">{title}</p>
+      <p className="text-14px md:text-lg font-medium "> {authors} </p>
+      <p className="text-[15px] md:text-[17px] font-semibold">{publishedDate}</p>
 
       {isInReadingList ? (
-        <button className="bg-[#ffffef] text-gray-500 text-sm italic hover:bg-blue-700 px-[80px] text-[17px] font-bold mt-4 py-[7px] rounded-2xl " disabled>
+        <button className="bg-[#ffffef] text-gray-500  text-sm italic hover:bg-blue-700 px-4 md:px-[80px] text-[13px] md:text-[17px] font-bold mt-4 py-[7px] rounded-2xl " disabled>
           Already in Reading List
         </button>
       ) : (
-      <button onClick={handleAdd} className="bg-blue-600 hover:bg-blue-700 px-[80px] text-[17px] font-bold mt-4 py-[7px] rounded-2xl cursor-pointer ">+ Add to Reading List</button>
+      <button onClick={handleAdd} className="bg-blue-600 hover:bg-blue-700 px-5 md:px-[80px] text-[13px] md:text-[17px] font-bold mt-4 py-[7px] rounded-2xl cursor-pointer ">+ Add to Reading List</button>
 
       )}
 
@@ -100,7 +100,7 @@ function BookDetails({selectedId,readingList, onCloseMovie, onAddReadingList}) {
               dangerouslySetInnerHTML={{ __html: cleanDescription(description) }}
             />
             ) : (
-              <p className="text-gray-400 italic">No description available.</p>
+              <p className="text-gray-400 text-[13px] md:text-[16px] italic">No description available.</p>
             )}
           </div>
 
@@ -109,7 +109,7 @@ function BookDetails({selectedId,readingList, onCloseMovie, onAddReadingList}) {
               categories.map((cat) => (
                 <span
                   key={cat}
-                  className="bg-[#343a40] text-[#f177ff] px-3 py-1 rounded-full text-sm font-medium border border-gray-600"
+                  className="bg-[#343a40] text-[#f177ff] px-3 py-1 text-[13px] rounded-full md:text-sm font-medium border border-gray-600"
                 >
                   {cat}
                 </span>

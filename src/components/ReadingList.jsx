@@ -24,11 +24,11 @@ export default function ReadingList( {readingList, onDeleteBook, onRateBook } ) 
           <h3 className="text-[22px] font-bold mb-[9px]">Reading List</h3>
           <ul>
             {readingList.map((book) => (
-            <li className="flex gap-[23px] bg-orange-800 relative mb-[10px] p-3.5 rounded-[15px]" key={book.id}>
-              <img  className="h-[97px]" src={book.image} alt="" />
+            <li className="flex md:flex-row flex-col  gap-[23px] bg-orange-800 relative mb-[10px] p-3.5 rounded-[15px]" key={book.id}>
+              <img  className="h-[97px] object-cover " src={book.image} alt="" />
               <div className="mt-[12px]">
-                <p className="font-bold text-[17px]">{book.title}</p>
-                <p className="text-[14px]">{book.authors}</p>
+                <p className=" font-bold text-[17px]">{book.title}</p>
+                <p className=" flex text-[14px]">{book.authors}</p>
                 <p className="text-[13px]">{book.publishedDate}</p>
                 <div className="flex gap-3">
                     {book.userRating ? (
@@ -57,7 +57,7 @@ export default function ReadingList( {readingList, onDeleteBook, onRateBook } ) 
                 </div>
 
               </div>
-              <button onClick={() => onDeleteBook(book.id)} className="absolute left-[426px] cursor-pointer bg-orange-400 p-0.5 rounded-full bottom-[61px]">❌</button>
+              <button onClick={() => onDeleteBook(book.id)} className="absolute top-9 right-2 cursor-pointer bg-orange-400 p-0.5 rounded-full ">❌</button>
               
             </li>
             ))}
